@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #1e3a5f;
+  --color-navy-dark: #152a47;
+  --color-navy-darker: #0f1f36;
+  --color-steel: #5b6b79;
+  --color-steel-light: #8b9ba9;
+  --color-brass: #c9a86a;
+  --color-brass-dark: #b08f52;
+  --color-cream: #f7f5f0;
+  --color-ivory: #fbfaf7;
+
+  --font-sans: "Cairo", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-soft: 0 10px 40px -12px rgba(30, 58, 95, 0.18);
+  --shadow-card: 0 6px 30px -10px rgba(30, 58, 95, 0.22);
+
+  --animate-fade-up: fade-up 0.8s ease-out both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-ivory);
+  color: var(--color-navy-dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Architectural grid line texture (subtle) */
+.container-custom {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 640px) {
+  .container-custom {
+    padding-inline: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .container-custom {
+    padding-inline: 2rem;
+  }
+}
+
+.bg-blueprint {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.bg-blueprint-navy {
+  background-image:
+    linear-gradient(rgba(30, 58, 95, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 58, 95, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.text-gradient-brass {
+  background: linear-gradient(120deg, #e6cd9c, #c9a86a 45%, #a8853f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Thin architectural divider */
+.arch-divider {
+  height: 2px;
+  width: 64px;
+  background: linear-gradient(to left, var(--color-brass), transparent);
+}
